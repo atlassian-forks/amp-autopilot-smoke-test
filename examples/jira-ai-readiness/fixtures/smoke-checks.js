@@ -1,3 +1,3 @@
 'use strict';
 
-module.exports = ['ci', 'lint'];
+module.exports = ['ci', 'lint', 'review'];
