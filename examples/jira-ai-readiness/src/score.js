@@ -198,7 +198,7 @@ function scoreTicket(input) {
     .filter((b) => !overridden.has(b.id))
     .map((b) => ({ ...b, cap: BLOCKERS[b.id].cap, description: BLOCKERS[b.id].description }));
   const cap = appliedCaps.length ? Math.min(...appliedCaps.map((c) => c.cap)) : null;
-  const finalScore = cap === null ? subtotal : Math.min(subtotal, cap);
+  const finalScore = cap === null ? subtotal : Math.max(subtotal, cap);
   const band = bandFor(finalScore);
 
   return {
