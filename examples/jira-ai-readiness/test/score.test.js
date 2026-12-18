@@ -210,3 +210,8 @@ test('the Jira comment stays under 3,500 characters and ends with metadata', () 
     assert.match(report, /Evidence fingerprint: [0-9a-f]{16}/);
   }
 });
+
+test('the report metadata includes the scored ticket result', () => {
+  const result = scoreTicket(fixture('clear-defect'));
+  assert.ok(formatReport(result).includes(`- Readiness score: ${result.finalScore}/100`));
+});
