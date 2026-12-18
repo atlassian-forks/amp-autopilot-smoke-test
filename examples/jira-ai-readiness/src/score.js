@@ -251,8 +251,8 @@ function formatReport(result) {
   lines.push('<details><summary>Metadata</summary>', '');
   lines.push(`- Stage: ${result.stage}`);
   lines.push(`- Classification: ${result.classification}`);
-  lines.push(`- Readiness score: ${result.finalScore}/100`);
   if (result.applicable) {
+    lines.push(`- Readiness score: ${result.finalScore}/100`);
     lines.push(`- Subtotal: ${result.subtotal}`);
     lines.push(`- Cap: ${result.cap === null ? 'none' : result.cap}`);
   }

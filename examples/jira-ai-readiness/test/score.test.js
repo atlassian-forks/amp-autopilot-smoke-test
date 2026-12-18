@@ -215,3 +215,8 @@ test('the report metadata includes the scored ticket result', () => {
   const result = scoreTicket(fixture('clear-defect'));
   assert.ok(formatReport(result).includes(`- Readiness score: ${result.finalScore}/100`));
 });
+
+test('the report metadata omits the readiness score for non-coding work', () => {
+  const result = scoreTicket(fixture('not-coding'));
+  assert.doesNotMatch(formatReport(result), /- Readiness score:/);
+});
