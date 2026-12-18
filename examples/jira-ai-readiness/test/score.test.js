@@ -74,6 +74,16 @@ test('a ticket calculated at 76 is capped at 49 when the UI design is not approv
   assert.equal(capped.finalScore, 49);
 });
 
+test('a blocker cannot raise a readiness score that already falls below its cap', () => {
+  const result = scoreTicket(implementationInput({
+    ratings: ratingsAll(1),
+    blockers: [{ id: 'missing_decision', evidence: 'No design.', smallestFix: 'Approve a design.' }],
+  }));
+  assert.equal(result.subtotal, 20);
+  assert.equal(result.cap, 49);
+  assert.equal(result.finalScore, 20);
+});
+
 test('Example C: cross-repository work without sequencing is capped at 69', () => {
   const result = scoreTicket(
     implementationInput({
