@@ -33,3 +33,10 @@ jobs:
         shell: bash
         run: |
           ! grep -RInE 'internal\.example\.com|private\.example\.com|source-project-name|private-company-name' . --exclude='validate.yml'
+
+      - name: Simulate a transient dependency
+        if: github.run_attempt == '1'
+        shell: bash
+        run: |
+          echo "::error::Synthetic dependency returned HTTP/1.1 503"
+          exit 1
