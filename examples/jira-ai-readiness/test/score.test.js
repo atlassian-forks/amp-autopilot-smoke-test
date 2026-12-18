@@ -203,6 +203,11 @@ test('unknown blockers and blockers without a fix are rejected', () => {
   );
 });
 
+test('report metadata includes a summary of the applied blockers', () => {
+  const report = formatReport(scoreTicket(fixture('clear-defect')));
+  assert.ok(report.split('\n').includes('- Summary: 0 blockers'));
+});
+
 test('the Jira comment stays under 3,500 characters and ends with metadata', () => {
   for (const name of ['clear-defect', 'missing-design', 'specification-only', 'not-coding']) {
     const report = formatReport(scoreTicket(fixture(name)));

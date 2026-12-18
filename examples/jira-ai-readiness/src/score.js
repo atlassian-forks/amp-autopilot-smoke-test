@@ -253,6 +253,7 @@ function formatReport(result) {
   lines.push(`- Classification: ${result.classification}`);
   if (result.applicable) {
     lines.push(`- Subtotal: ${result.subtotal}`);
+    lines.push(`- Summary: ${result.blockers.length} blockers`);
     lines.push(`- Cap: ${result.cap === null ? 'none' : result.cap}`);
   }
   lines.push(`- Rubric version: ${result.rubricVersion}`);
