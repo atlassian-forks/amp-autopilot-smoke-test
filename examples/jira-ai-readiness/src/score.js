@@ -252,6 +252,7 @@ function formatReport(result) {
   lines.push(`- Stage: ${result.stage}`);
   lines.push(`- Classification: ${result.classification}`);
   if (result.applicable) {
+    lines.push(`- Dimensions assessed: ${result.dimensions.length}`);
     lines.push(`- Subtotal: ${result.subtotal}`);
     lines.push(`- Cap: ${result.cap === null ? 'none' : result.cap}`);
   }
