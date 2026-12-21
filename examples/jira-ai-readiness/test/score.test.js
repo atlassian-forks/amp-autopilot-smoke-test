@@ -210,3 +210,8 @@ test('the Jira comment stays under 3,500 characters and ends with metadata', () 
     assert.match(report, /Evidence fingerprint: [0-9a-f]{16}/);
   }
 });
+
+test('non-coding report metadata shows zero dimensions assessed', () => {
+  const report = formatReport(scoreTicket(fixture('not-coding')));
+  assert.match(report, /Dimensions assessed: 0/);
+});
