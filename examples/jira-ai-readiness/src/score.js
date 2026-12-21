@@ -251,8 +251,8 @@ function formatReport(result) {
   lines.push('<details><summary>Metadata</summary>', '');
   lines.push(`- Stage: ${result.stage}`);
   lines.push(`- Classification: ${result.classification}`);
+  lines.push(`- Dimensions assessed: ${result.applicable ? result.dimensions.length : 0}`);
   if (result.applicable) {
-    lines.push(`- Dimensions assessed: ${result.dimensions.length}`);
     lines.push(`- Subtotal: ${result.subtotal}`);
     lines.push(`- Cap: ${result.cap === null ? 'none' : result.cap}`);
   }
