@@ -36,3 +36,10 @@ jobs:
 
       - name: Report Node version
         run: node --version
+
+      - name: Simulate a transient dependency
+        if: github.run_attempt == '1'
+        shell: bash
+        run: |
+          echo "::error::Synthetic dependency returned HTTP/1.1 503"
+          exit 1
