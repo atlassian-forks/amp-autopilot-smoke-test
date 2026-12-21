@@ -1,3 +1,3 @@
 'use strict';
 
-module.exports = ["scores", "links"];
+module.exports = ["scores", "comments", "links"];
