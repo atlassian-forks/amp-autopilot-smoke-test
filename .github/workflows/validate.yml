@@ -33,3 +33,6 @@ jobs:
         shell: bash
         run: |
           ! grep -RInE 'internal\.example\.com|private\.example\.com|source-project-name|private-company-name' . --exclude='validate.yml'
+
+      - name: Report Node version
+        run: node --version
